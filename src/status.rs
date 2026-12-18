@@ -12,14 +12,17 @@ pub enum Status {
 }
 
 impl Status {
+    #[allow(unused)]
     pub fn is_pending(&self) -> bool {
         matches!(self, Status::Pending)
     }
 
+    #[allow(unused)]
     pub fn is_in_progress(&self) -> bool {
         matches!(self, Status::InProgress)
     }
 
+    #[allow(unused)]
     pub fn is_done(&self) -> bool {
         matches!(self, Status::Done)
     }

@@ -40,8 +40,7 @@ pub fn list(path: &PathBuf, priority: Option<Priority>, status: Option<Status>) 
         .tasks
         .iter()
         .filter(|task| {
-            status.map_or(true, |s| task.status == s)
-                && priority.map_or(true, |p| task.priority == p)
+            status.is_none_or(|s| task.status == s) && priority.is_none_or(|p| task.priority == p)
         })
         .collect();
 
@@ -96,8 +95,8 @@ pub fn update(
         .find(|task| task.id == id)
         .with_context(|| format!("The task #{} not found.", id))?;
 
-    task.status = status.map_or(task.status, |status| status);
-    task.priority = priority.map_or(task.priority, |priority| priority);
+    task.status = status.unwrap_or(task.status);
+    task.priority = priority.unwrap_or(task.priority);
 
     save(path, &storage)?;
     println!("The task #{id} has been updated.");

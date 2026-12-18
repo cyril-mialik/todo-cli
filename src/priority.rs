@@ -12,14 +12,17 @@ pub enum Priority {
 }
 
 impl Priority {
+    #[allow(unused)]
     pub fn is_low(&self) -> bool {
         matches!(self, Priority::Low)
     }
 
+    #[allow(unused)]
     pub fn is_medium(&self) -> bool {
         matches!(self, Priority::Medium)
     }
 
+    #[allow(unused)]
     pub fn is_high(&self) -> bool {
         matches!(self, Priority::High)
     }
