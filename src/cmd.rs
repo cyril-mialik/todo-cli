@@ -84,6 +84,11 @@ pub fn update(
     priority: Option<Priority>,
     status: Option<Status>,
 ) -> Result<()> {
+    if priority.is_none() && status.is_none() {
+        println!("There is no any options for updating.");
+        return Ok(());
+    }
+
     let mut storage = load(path)?;
     let task = storage
         .tasks
