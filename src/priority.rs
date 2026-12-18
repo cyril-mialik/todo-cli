@@ -37,3 +37,16 @@ impl Display for Priority {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rstest::*;
+
+    #[rstest]
+    fn display_matches_expected() {
+        assert_eq!(Priority::Low.to_string(), "Low");
+        assert_eq!(Priority::Medium.to_string(), "Medium");
+        assert_eq!(Priority::High.to_string(), "High");
+    }
+}

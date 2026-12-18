@@ -37,3 +37,16 @@ impl Display for Status {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rstest::*;
+
+    #[rstest]
+    fn display_matches_expected() {
+        assert_eq!(Status::Pending.to_string(), "Pending");
+        assert_eq!(Status::InProgress.to_string(), "In Progress");
+        assert_eq!(Status::Done.to_string(), "Done");
+    }
+}
